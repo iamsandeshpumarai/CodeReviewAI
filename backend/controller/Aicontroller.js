@@ -3,7 +3,7 @@ import { main } from "../Ai/ai.service.js";
 
 export const resRoute = async(req,res)=>{
 let prompt = req.body.code;
-console.log(prompt)
+
 if(!prompt || prompt.length== 0){
     return res.status(200).json({message:`👋 Welcome, Sir!
 Thank you for visiting our AI Code Reviewer, proudly built by Mr. Sandesh Puma Rai.
@@ -21,9 +21,13 @@ Contact: pumasandeshrai@gmail.com
 
 `})
 }
-const response = await main(prompt)
-
-res.status(200).json({message:response})
-
-
+try {
+  const response = await main(prompt)
+  return res.status(200).json({ message: response })
+} catch (error) {
+  const limited = error?.status === 429
+  return res.status(limited ? 429 : 502).json({
+    message: limited ? "Review limit reached. Try again later." : "The AI service could not complete the review. Please try again."
+  })
+}
 }

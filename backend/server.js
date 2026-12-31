@@ -10,5 +10,5 @@ app.use('/ai',Router)
 
 
 app.listen(port,()=>{
-    console.log('listening')
+    console.log('listening on' ,port)
 })
